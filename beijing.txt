@@ -3,12 +3,12 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title id="page-title">Beijing –China Tour</title>
   <meta name="description" id="meta-desc" content="Beijing travel guide –top attractions, how to get there, transport, suggested itineraries and practical tips. Includes Beijing Great Wall tour recommendations and booking tips.">
-  <link rel="canonical" href="https://www.travelchinaguide.dpdns.org/beijing.html">
+  <link rel="canonical" href="https://travelchinaguide.dpdns.org/beijing.html">
   <meta name="robots" content="index, follow">
-  <meta property="og:url" content="https://www.travelchinaguide.dpdns.org/beijing.html">
-  <meta property="twitter:url" content="https://www.travelchinaguide.dpdns.org/beijing.html">
-  <meta property="og:image" content="https://www.travelchinaguide.dpdns.org/images/hero-great-wall.jpg">
-  <meta name="twitter:image" content="https://www.travelchinaguide.dpdns.org/images/hero-great-wall.jpg">
+  <meta property="og:url" content="https://travelchinaguide.dpdns.org/beijing.html">
+  <meta property="twitter:url" content="https://travelchinaguide.dpdns.org/beijing.html">
+  <meta property="og:image" content="https://travelchinaguide.dpdns.org/images/hero-great-wall.jpg">
+  <meta name="twitter:image" content="https://travelchinaguide.dpdns.org/images/hero-great-wall.jpg">
   <!-- hreflang alternates -->
 
 
@@ -265,15 +265,15 @@
   
   
   
-  <link rel="alternate" href="https://www.travelchinaguide.dpdns.org/beijing.html" hreflang="x-default">
-  <link rel="alternate" href="https://www.travelchinaguide.dpdns.org/beijing.html" hreflang="en">
-  <link rel="alternate" href="https://www.travelchinaguide.dpdns.org/zh-CN/beijing.html" hreflang="zh-CN">
-  <link rel="alternate" href="https://www.travelchinaguide.dpdns.org/ja/beijing.html" hreflang="ja">
-  <link rel="alternate" href="https://www.travelchinaguide.dpdns.org/ko/beijing.html" hreflang="ko">
-  <link rel="alternate" href="https://www.travelchinaguide.dpdns.org/ru/beijing.html" hreflang="ru">
-  <link rel="alternate" href="https://www.travelchinaguide.dpdns.org/fr/beijing.html" hreflang="fr">
-  <link rel="alternate" href="https://www.travelchinaguide.dpdns.org/de/beijing.html" hreflang="de">
-  <link rel="alternate" href="https://www.travelchinaguide.dpdns.org/es/beijing.html" hreflang="es">
+  <link rel="alternate" href="https://travelchinaguide.dpdns.org/beijing.html" hreflang="x-default">
+  <link rel="alternate" href="https://travelchinaguide.dpdns.org/beijing.html" hreflang="en">
+  <link rel="alternate" href="https://travelchinaguide.dpdns.org/zh-CN/beijing.html" hreflang="zh-CN">
+  <link rel="alternate" href="https://travelchinaguide.dpdns.org/ja/beijing.html" hreflang="ja">
+  <link rel="alternate" href="https://travelchinaguide.dpdns.org/ko/beijing.html" hreflang="ko">
+  <link rel="alternate" href="https://travelchinaguide.dpdns.org/ru/beijing.html" hreflang="ru">
+  <link rel="alternate" href="https://travelchinaguide.dpdns.org/fr/beijing.html" hreflang="fr">
+  <link rel="alternate" href="https://travelchinaguide.dpdns.org/de/beijing.html" hreflang="de">
+  <link rel="alternate" href="https://travelchinaguide.dpdns.org/es/beijing.html" hreflang="es">
   </head>
 <!-- Google tag (gtag.js) -->
 
@@ -403,8 +403,8 @@
     "@type": "TouristDestination",
     "name": "Beijing",
     "description": "Beijing –the imperial capital, home to the Forbidden City and the Great Wall.",
-    "url": "https://www.travelchinaguide.dpdns.org/beijing.html",
-    "image": "https://www.travelchinaguide.dpdns.org/beijing.html#image"
+    "url": "https://travelchinaguide.dpdns.org/beijing.html",
+    "image": "https://travelchinaguide.dpdns.org/beijing.html#image"
   }
   </script>
   <script type="application/ld+json">
@@ -413,8 +413,8 @@
     "@type": "TouristAttraction",
     "name": "Beijing Great Wall Tour (Mutianyu & Badaling)",
     "description": "Popular Beijing Great Wall tour options: Mutianyu for a quieter, family-friendly visit; Badaling for classic access and facilities. Half-day and full-day tours with cable car options.",
-    "url": "https://www.travelchinaguide.dpdns.org/beijing.html#great-wall-tour",
-    "image": "https://www.travelchinaguide.dpdns.org/images/attr-great-wall-detail.jpg",
+    "url": "https://travelchinaguide.dpdns.org/beijing.html#great-wall-tour",
+    "image": "https://travelchinaguide.dpdns.org/images/attr-great-wall-detail.jpg",
     "keywords": "Beijing Great Wall tour, Mutianyu, Badaling, Great Wall day trip"
   }
   </script>
@@ -424,8 +424,8 @@
     "@type": "TouristAttraction",
     "name": "798 Art Zone (Dashanzi Art District)",
     "description": "A vibrant hub for contemporary Chinese art in Beijing, located in decommissioned Bauhaus-style factories. Features galleries, studios, and boutiques.",
-    "url": "https://www.travelchinaguide.dpdns.org/beijing.html#798-art-zone",
-    "image": "https://www.travelchinaguide.dpdns.org/images/attr-798-art.jpg",
+    "url": "https://travelchinaguide.dpdns.org/beijing.html#798-art-zone",
+    "image": "https://travelchinaguide.dpdns.org/images/attr-798-art.jpg",
     "keywords": "798 Art Zone, Dashanzi, Beijing art, contemporary art"
   }
   </script>

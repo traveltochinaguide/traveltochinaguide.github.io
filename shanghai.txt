@@ -3,12 +3,12 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title id="page-title">Shanghai –China Tour</title>
   <meta name="description" id="meta-desc" content="Shanghai travel guide –top sights, neighborhoods, transport, itineraries and local tips.">
-  <link rel="canonical" href="https://www.travelchinaguide.dpdns.org/shanghai.html">
+  <link rel="canonical" href="https://travelchinaguide.dpdns.org/shanghai.html">
   <meta name="robots" content="index, follow">
-  <meta property="og:url" content="https://www.travelchinaguide.dpdns.org/shanghai.html">
-  <meta property="twitter:url" content="https://www.travelchinaguide.dpdns.org/shanghai.html">
-  <meta property="og:image" content="https://www.travelchinaguide.dpdns.org/images/hero-shanghai.jpg">
-  <meta name="twitter:image" content="https://www.travelchinaguide.dpdns.org/images/hero-shanghai.jpg">
+  <meta property="og:url" content="https://travelchinaguide.dpdns.org/shanghai.html">
+  <meta property="twitter:url" content="https://travelchinaguide.dpdns.org/shanghai.html">
+  <meta property="og:image" content="https://travelchinaguide.dpdns.org/images/hero-shanghai.jpg">
+  <meta name="twitter:image" content="https://travelchinaguide.dpdns.org/images/hero-shanghai.jpg">
   <!-- hreflang alternates -->
 
 
@@ -265,15 +265,15 @@
   
   
   
-  <link rel="alternate" href="https://www.travelchinaguide.dpdns.org/shanghai.html" hreflang="x-default">
-  <link rel="alternate" href="https://www.travelchinaguide.dpdns.org/shanghai.html" hreflang="en">
-  <link rel="alternate" href="https://www.travelchinaguide.dpdns.org/zh-CN/shanghai.html" hreflang="zh-CN">
-  <link rel="alternate" href="https://www.travelchinaguide.dpdns.org/ja/shanghai.html" hreflang="ja">
-  <link rel="alternate" href="https://www.travelchinaguide.dpdns.org/ko/shanghai.html" hreflang="ko">
-  <link rel="alternate" href="https://www.travelchinaguide.dpdns.org/ru/shanghai.html" hreflang="ru">
-  <link rel="alternate" href="https://www.travelchinaguide.dpdns.org/fr/shanghai.html" hreflang="fr">
-  <link rel="alternate" href="https://www.travelchinaguide.dpdns.org/de/shanghai.html" hreflang="de">
-  <link rel="alternate" href="https://www.travelchinaguide.dpdns.org/es/shanghai.html" hreflang="es">
+  <link rel="alternate" href="https://travelchinaguide.dpdns.org/shanghai.html" hreflang="x-default">
+  <link rel="alternate" href="https://travelchinaguide.dpdns.org/shanghai.html" hreflang="en">
+  <link rel="alternate" href="https://travelchinaguide.dpdns.org/zh-CN/shanghai.html" hreflang="zh-CN">
+  <link rel="alternate" href="https://travelchinaguide.dpdns.org/ja/shanghai.html" hreflang="ja">
+  <link rel="alternate" href="https://travelchinaguide.dpdns.org/ko/shanghai.html" hreflang="ko">
+  <link rel="alternate" href="https://travelchinaguide.dpdns.org/ru/shanghai.html" hreflang="ru">
+  <link rel="alternate" href="https://travelchinaguide.dpdns.org/fr/shanghai.html" hreflang="fr">
+  <link rel="alternate" href="https://travelchinaguide.dpdns.org/de/shanghai.html" hreflang="de">
+  <link rel="alternate" href="https://travelchinaguide.dpdns.org/es/shanghai.html" hreflang="es">
   </head>
 <!-- Google tag (gtag.js) -->
 
@@ -383,8 +383,8 @@
     "@type": "TouristDestination",
     "name": "Shanghai",
     "description": "Shanghai –a dazzling metropolis showcasing China's futuristic ambition and colonial past.",
-    "url": "https://www.travelchinaguide.dpdns.org/shanghai.html",
-    "image": "https://www.travelchinaguide.dpdns.org/shanghai.html#image"
+    "url": "https://travelchinaguide.dpdns.org/shanghai.html",
+    "image": "https://travelchinaguide.dpdns.org/shanghai.html#image"
   }
   </script>
   <script src="/city.js"></script>

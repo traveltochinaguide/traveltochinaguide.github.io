@@ -98,15 +98,15 @@ dishes.forEach(dish => {
     $2('#main-content').append(contentSection);
 
     // Update canonical
-    $2('link[rel="canonical"]').attr('href', `https://www.travelchinaguide.dpdns.org/${dish.filename}`);
+    $2('link[rel="canonical"]').attr('href', `https://travelchinaguide.dpdns.org/${dish.filename}`);
 
     // Update alternates
     $2('link[rel="alternate"]').each((i, el) => {
         const hreflang = $2(el).attr('hreflang');
         if (hreflang === 'x-default' || hreflang === 'en') {
-            $2(el).attr('href', `https://www.travelchinaguide.dpdns.org/${dish.filename}`);
+            $2(el).attr('href', `https://travelchinaguide.dpdns.org/${dish.filename}`);
         } else {
-            $2(el).attr('href', `https://www.travelchinaguide.dpdns.org/${hreflang}/${dish.filename}`);
+            $2(el).attr('href', `https://travelchinaguide.dpdns.org/${hreflang}/${dish.filename}`);
         }
     });
 

@@ -2,7 +2,7 @@ const fs = require('fs-extra');
 const path = require('path');
 
 const rootDir = path.resolve(__dirname, '..');
-const baseUrl = 'https://www.travelchinaguide.dpdns.org';
+const baseUrl = 'https://travelchinaguide.dpdns.org';
 const langs = ['zh-CN', 'ja', 'ko', 'ru', 'fr', 'de', 'es']; // 'en' is root
 const pages = [
     { name: 'index.html', freq: 'daily', priority: 1.0 },
