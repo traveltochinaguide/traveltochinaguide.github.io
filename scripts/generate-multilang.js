@@ -70,8 +70,107 @@ const sitemapFreq = {
 const rootDir = path.resolve(__dirname, '..');
 const baseUrl = 'https://travelchinaguide.dpdns.org'; // Custom domain
 
+const cityPageOverrides = {
+    huangshan: {
+        imgQuery: 'yellow mountain,huangshan,china',
+        localImg: '/images/hero-huangshan.webp',
+        nameKey: 'cityHuangshan',
+        descKey: 'descHuangshan',
+        longDescKey: 'longDescHuangshan'
+    },
+    nanjing: {
+        imgQuery: 'nanjing,china',
+        localImg: '/images/hero-beijing.webp',
+        nameKey: 'cityNanjing',
+        descKey: 'descNanjing',
+        longDescKey: 'longDescNanjing',
+        defaultDescription: 'Historic Nanjing travel guide with Ming heritage, Confucius Temple, city walls, museums, itinerary ideas, transport, and practical tips.'
+    },
+    nanjiang: {
+        imgQuery: 'nanjiang grand canyon,guizhou,china',
+        localImg: '/images/hero-guilin.webp',
+        nameKey: 'cityNanjiang',
+        descKey: 'descNanjiang',
+        longDescKey: 'longDescNanjiang',
+        defaultDescription: 'Nanjiang travel guide with canyon scenery, outdoor routes, local culture, itinerary planning, transport options, and practical China travel tips.'
+    }
+};
+
+const allCityDetails = { ...cityDetails, ...cityPageOverrides };
+const cityPageSlugs = new Set(Object.keys(allCityDetails).filter(slug => pages.includes(`${slug}.html`)));
+
 function getTodayStr() {
     return new Date().toISOString().split('T')[0];
+}
+
+function toTitleCase(slug) {
+    return slug.split('-').map(part => part.charAt(0).toUpperCase() + part.slice(1)).join(' ');
+}
+
+function toPascalCase(slug) {
+    return slug.split('-').map(part => part.charAt(0).toUpperCase() + part.slice(1)).join('');
+}
+
+function stripHtml(value) {
+    return String(value || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+}
+
+function escapeAttr(value) {
+    return String(value || '')
+        .replace(/&/g, '&amp;')
+        .replace(/"/g, '&quot;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+}
+
+function truncateDescription(value, maxLength = 160) {
+    const text = stripHtml(value);
+    if (text.length <= maxLength) return text;
+    return text.slice(0, maxLength - 1).replace(/\s+\S*$/, '') + '…';
+}
+
+function expandCityDescription(description, cityName, lang) {
+    const cleanDescription = stripHtml(description);
+    const suffixes = {
+        'en': `Plan ${cityName} attractions, itineraries, transport, food, and practical travel tips for your China trip.`,
+        'zh-CN': `规划${cityName}景点、行程、交通、美食和中国旅行实用建议。`,
+        'ja': `${cityName}の観光名所、モデルコース、交通、グルメ、中国旅行の実用情報を計画しましょう。`,
+        'ko': `${cityName} 명소, 일정, 교통, 음식과 중국 여행 실용 팁을 확인하세요.`,
+        'ru': `Планируйте достопримечательности ${cityName}, маршруты, транспорт, еду и практические советы для поездки по Китаю.`,
+        'fr': `Planifiez les sites, itinéraires, transports, spécialités et conseils pratiques pour visiter ${cityName} en Chine.`,
+        'de': `Planen Sie Sehenswürdigkeiten, Routen, Verkehr, Essen und praktische Tipps für ${cityName} in China.`,
+        'es': `Planifica atracciones, itinerarios, transporte, comida y consejos prácticos para visitar ${cityName} en China.`
+    };
+    const minLength = ['zh-CN', 'ja', 'ko'].includes(lang) ? 40 : 70;
+    if (cleanDescription.length >= minLength) return cleanDescription;
+    const suffix = suffixes[lang] || suffixes.en;
+    return cleanDescription ? `${cleanDescription} ${suffix}` : suffix;
+}
+
+function getPageUrl(lang, pageName) {
+    return lang === 'en' ? `${baseUrl}/${pageName}` : `${baseUrl}/${lang}/${pageName}`;
+}
+
+function removeJsonLdByType($page, types) {
+    const typeSet = new Set(types);
+    $page('script[type="application/ld+json"]').each((i, el) => {
+        const raw = $page(el).html() || '';
+        try {
+            const data = JSON.parse(raw);
+            const rawType = Array.isArray(data['@type']) ? data['@type'] : [data['@type']];
+            if (rawType.some(type => typeSet.has(type))) {
+                $page(el).remove();
+            }
+        } catch (e) {
+            if ([...typeSet].some(type => raw.includes(`"@type": "${type}"`) || raw.includes(`"@type":"${type}"`))) {
+                $page(el).remove();
+            }
+        }
+    });
+}
+
+function appendJsonLd($page, data) {
+    $page('head').append(`\n  <script type="application/ld+json">\n  ${JSON.stringify(data, null, 4)}\n  </script>\n`);
 }
 
 (async () => {
@@ -123,9 +222,8 @@ function getTodayStr() {
             // Merge global + local + cityDetails for this lang (for the modal)
             const t = { ...globalForLang, ...localForLang };
 
-            // Prepare the minimal data object to be injected
-            // We need to provide 'translations[lang]' and 'cityDetails' for the modal to work client-side
-            const allCityDetails = { beijing: { imgQuery: 'forbidden city,beijing', localImg: '/images/hero-great-wall.webp', nameKey: 'cityBeijing', descKey: 'descBeijing', longDescKey: 'longDescBeijing' }, shanghai: { imgQuery: 'the bund,shanghai', localImg: '/images/hero-shanghai.webp', nameKey: 'cityShanghai', descKey: 'descShanghai', longDescKey: 'longDescShanghai' }, xian: { imgQuery: 'terracotta army,xian', localImg: '/images/hero-xian.webp', nameKey: 'cityXian', descKey: 'descXian', longDescKey: 'longDescXian' }, guilin: { imgQuery: 'li river,guilin,china', localImg: '/images/hero-guilin.webp', nameKey: 'cityGuilin', descKey: 'descGuilin', longDescKey: 'longDescGuilin' }, zhangjiajie: { imgQuery: 'zhangjiajie,avatar mountain,china', localImg: '/images/hero-zhangjiajie.webp', nameKey: 'cityZhangjiajie', descKey: 'descZhangjiajie', longDescKey: 'longDescZhangjiajie' }, jiuzhaigou: { imgQuery: 'jiuzhaigou,colorful lake,china', localImg: '/images/hero-jiuzhaigou.webp', nameKey: 'cityJiuzhaigou', descKey: 'descJiuzhaigou', longDescKey: 'longDescJiuzhaigou' }, yangtze: { imgQuery: 'yangtze river,three gorges,china', localImg: '/images/hero-yangtze.webp', nameKey: 'cityYangtze', descKey: 'descYangtze', longDescKey: 'longDescYangtze' }, chengdu: { imgQuery: 'chengdu,panda,china', localImg: '/images/hero-chengdu.webp', nameKey: 'cityChengdu', descKey: 'descChengdu', longDescKey: 'longDescChengdu' }, hangzhou: { imgQuery: 'hangzhou,west lake,china', localImg: '/images/hero-hangzhou.webp', nameKey: 'cityHangzhou', descKey: 'descHangzhou', longDescKey: 'longDescHangzhou' }, xiamen: { imgQuery: 'xiamen,gulangyu,china', localImg: '/images/hero-xiamen.webp', nameKey: 'cityXiamen', descKey: 'descXiamen', longDescKey: 'longDescXiamen' }, iching: { imgQuery: 'iching,book of changes,china', localImg: '/images/hero-iching.webp', nameKey: 'cityIching', descKey: 'descIching', longDescKey: 'longDescIching' }, suzhou: { imgQuery: 'suzhou,classical garden,china', localImg: '/images/hero-suzhou.webp', nameKey: 'citySuzhou', descKey: 'descSuzhou', longDescKey: 'longDescSuzhou' } };
+            // Prepare the minimal data object to be injected.
+            // Use the shared cityDetails map so newly added city pages keep modal and SEO data in sync.
             const clientData = {
                 translations: {
                     [lang]: t
@@ -140,7 +238,7 @@ function getTodayStr() {
             const $page = cheerio.load(html);
 
             // Calculate correct URL for this page/lang combination
-            const pageUrl = `${baseUrl}/${lang}/${pageName}`;
+            const pageUrl = getPageUrl(lang, pageName);
 
             // --- A. HTML Structure Updates ---
             $page('html').attr('lang', lang);
@@ -188,6 +286,17 @@ function getTodayStr() {
  }
 
 
+            const pageNameBase = pageName.replace(/\.html$/, '');
+            const pageCityData = allCityDetails[pageNameBase];
+            const isCityPage = cityPageSlugs.has(pageNameBase);
+            const cityNameKey = pageCityData && pageCityData.nameKey;
+            const cityDescKey = pageCityData && pageCityData.descKey;
+            const cityLongDescKey = pageCityData && pageCityData.longDescKey;
+            const cityName = cityNameKey && t[cityNameKey] ? t[cityNameKey] : toTitleCase(pageNameBase);
+            const cityShortDesc = cityDescKey && t[cityDescKey] ? t[cityDescKey] : '';
+            const cityLongDesc = cityLongDescKey && t[cityLongDescKey] ? t[cityLongDescKey] : '';
+            const cityPascal = toPascalCase(pageNameBase);
+
             // --- C. Content Localization (Server-Side Rendering) ---
             if (t) {
                 $page('[data-lang-key]').each((i, el) => {
@@ -226,19 +335,10 @@ function getTodayStr() {
                     if ($page('#meta-desc').length) $page('#meta-desc').attr('content', t.metaDescription);
                 }
                 // Translate #city-name using cityDetails mapping (city page)
-                const pageNameWithoutExt = pageName.replace(/\.html$/, '');
-                const pageCityMap = {
-                    'beijing': 'cityBeijing', 'shanghai': 'cityShanghai', 'xian': 'cityXian',
-                    'guilin': 'cityGuilin', 'zhangjiajie': 'cityZhangjiajie', 'jiuzhaigou': 'cityJiuzhaigou',
-                    'yangtze': 'cityYangtze', 'chengdu': 'cityChengdu', 'hangzhou': 'cityHangzhou',
-                    'xiamen': 'cityXiamen', 'iching': 'cityIching'
-                };
-                const nameKey = pageCityMap[pageNameWithoutExt];
-                if (nameKey && t[nameKey]) {
-                    $page('#city-name').text(t[nameKey]);
+                if (cityNameKey && t[cityNameKey]) {
+                    $page('#city-name').text(t[cityNameKey]);
                 }
 // Translate #city-sub from descKey (city description), NOT metaDesc (SEO description)
-                const pageCityData = allCityDetails[pageNameWithoutExt];
                 if (pageCityData && pageCityData.descKey && t[pageCityData.descKey]) {
                     $page('#city-sub').text(t[pageCityData.descKey]);
                 }
@@ -251,6 +351,67 @@ function getTodayStr() {
                 }
                 if (t.backText && $page('.back-link').length) {
                     $page('.back-link').text(t.backText);
+                }
+            }
+
+            // --- C0. City Inner-Page SEO ---
+            if (isCityPage) {
+                const explicitMetaDesc =
+                    t[`metaDesc${cityPascal}`] ||
+                    t[`metaDescription${cityPascal}`] ||
+                    cityShortDesc ||
+                    cityLongDesc ||
+                    (pageCityData && pageCityData.defaultDescription) ||
+                    $page('#meta-desc').attr('content');
+                const seoDescription = truncateDescription(
+                    expandCityDescription(
+                        explicitMetaDesc || `${cityName} travel guide with attractions, itinerary ideas, transport tips, and local culture.`,
+                        cityName,
+                        lang
+                    )
+                );
+                const seoTitle =
+                    t[`pageTitle${cityPascal}`] ||
+                    t[`title${cityPascal}`] ||
+                    `${cityName} Travel Guide | China Tour`;
+                const imagePath = (pageCityData && pageCityData.localImg) || `/images/hero-${pageNameBase}.webp`;
+                const absoluteImage = imagePath.startsWith('http') ? imagePath : `${baseUrl}${imagePath}`;
+
+                if ($page('#page-title').length) $page('#page-title').text(seoTitle);
+                else $page('title').text(seoTitle);
+
+                const keywordText = `${cityName} travel guide, ${cityName} attractions, ${cityName} itinerary, ${cityName} China, China travel`;
+
+                $page('meta[name="description"], #meta-desc').remove();
+                if ($page('title').length) {
+                    $page('title').after(`\n  <meta name="description" id="meta-desc" content="${escapeAttr(seoDescription)}">`);
+                } else {
+                    $page('head').prepend(`<meta name="description" id="meta-desc" content="${escapeAttr(seoDescription)}">`);
+                }
+
+                $page('meta[name="keywords"]').remove();
+                $page('#meta-desc').after(`\n  <meta name="keywords" content="${escapeAttr(keywordText)}">`);
+
+                const setMeta = (selector, attr, value, html) => {
+                    let $meta = $page(selector);
+                    if (!$meta.length && html) {
+                        $page('head').append(html);
+                        $meta = $page(selector);
+                    }
+                    if ($meta.length) $meta.attr(attr, value);
+                };
+
+                setMeta('meta[property="og:type"]', 'content', 'article', '<meta property="og:type" content="article">');
+                setMeta('meta[property="og:title"]', 'content', seoTitle, '<meta property="og:title">');
+                setMeta('meta[property="og:description"]', 'content', seoDescription, '<meta property="og:description">');
+                setMeta('meta[property="og:image"]', 'content', absoluteImage, '<meta property="og:image">');
+                setMeta('meta[property="twitter:card"]', 'content', 'summary_large_image', '<meta property="twitter:card">');
+                setMeta('meta[property="twitter:title"], meta[name="twitter:title"]', 'content', seoTitle, '<meta property="twitter:title">');
+                setMeta('meta[property="twitter:description"], meta[name="twitter:description"]', 'content', seoDescription, '<meta property="twitter:description">');
+                setMeta('meta[property="twitter:image"], meta[name="twitter:image"]', 'content', absoluteImage, '<meta property="twitter:image">');
+
+                if ($page('#city-image').length) {
+                    $page('#city-image').attr('alt', `${cityName} travel guide`);
                 }
             }
 
@@ -274,6 +435,81 @@ function getTodayStr() {
                 });
             }
 
+            // --- C1b. Visa Page SEO ---
+            if (pageName === 'visa.html') {
+                const visaTitle = t.visaPageTitle || 'China Visa Requirements 2026: Visa-Free Entry, Transit & Tourist Visa Guide';
+                const visaDescription = truncateDescription(t.metaDescVisa || 'China visa guide for 2026: visa-free entry, transit rules, tourist visa types, documents, application steps, and official sources.');
+                const visaKeywords = t.metaKeywordsVisa || 'China visa requirements 2026, China visa-free entry, 240-hour transit China, China tourist visa, China entry requirements';
+                const visaImage = `${baseUrl}/images/hero-great-wall.webp`;
+
+                if ($page('title').length) $page('title').text(visaTitle);
+                else $page('head').prepend(`<title>${escapeAttr(visaTitle)}</title>`);
+
+                $page('meta[name="description"], #meta-desc').remove();
+                $page('title').after(`\n  <meta name="description" id="meta-desc" content="${escapeAttr(visaDescription)}">`);
+                $page('meta[name="keywords"]').remove();
+                $page('#meta-desc').after(`\n  <meta name="keywords" data-lang-key="metaKeywordsVisa" content="${escapeAttr(visaKeywords)}">`);
+
+                const setVisaMeta = (selector, attr, value, html) => {
+                    let $meta = $page(selector);
+                    if (!$meta.length && html) {
+                        $page('head').append(html);
+                        $meta = $page(selector);
+                    }
+                    if ($meta.length) $meta.attr(attr, value);
+                };
+
+                setVisaMeta('meta[property="og:type"]', 'content', 'article', '<meta property="og:type" content="article">');
+                setVisaMeta('meta[property="og:title"]', 'content', visaTitle, '<meta property="og:title">');
+                setVisaMeta('meta[property="og:description"]', 'content', visaDescription, '<meta property="og:description">');
+                setVisaMeta('meta[property="og:image"]', 'content', visaImage, '<meta property="og:image">');
+                setVisaMeta('meta[property="twitter:card"]', 'content', 'summary_large_image', '<meta property="twitter:card">');
+                setVisaMeta('meta[property="twitter:title"], meta[name="twitter:title"]', 'content', visaTitle, '<meta property="twitter:title">');
+                setVisaMeta('meta[property="twitter:description"], meta[name="twitter:description"]', 'content', visaDescription, '<meta property="twitter:description">');
+                setVisaMeta('meta[property="twitter:image"], meta[name="twitter:image"]', 'content', visaImage, '<meta property="twitter:image">');
+
+                removeJsonLdByType($page, ['Article', 'BreadcrumbList']);
+                appendJsonLd($page, {
+                    '@context': 'https://schema.org',
+                    '@type': 'BreadcrumbList',
+                    itemListElement: [
+                        {
+                            '@type': 'ListItem',
+                            position: 1,
+                            name: t.navHome || 'Home',
+                            item: getPageUrl(lang, 'index.html')
+                        },
+                        {
+                            '@type': 'ListItem',
+                            position: 2,
+                            name: t.visaHeroTitle || 'China Visa & Entry Requirements',
+                            item: pageUrl
+                        }
+                    ]
+                });
+                appendJsonLd($page, {
+                    '@context': 'https://schema.org',
+                    '@type': 'Article',
+                    '@id': `${pageUrl}#article`,
+                    headline: visaTitle,
+                    description: visaDescription,
+                    image: visaImage,
+                    mainEntityOfPage: pageUrl,
+                    articleSection: 'China Visa and Entry Requirements',
+                    author: {
+                        '@type': 'Organization',
+                        name: 'China Tour Guide'
+                    },
+                    publisher: {
+                        '@type': 'Organization',
+                        name: 'China Tour Guide'
+                    },
+                    inLanguage: lang,
+                    dateModified: getTodayStr(),
+                    articleBody: stripHtml($page('main').html())
+                });
+            }
+
             // --- C2. JSON-LD Schema — Upgrade Article → Recipe (Food Pages) ---
             const foodPageJsonLdMap = {
                 'peking-duck': { titleKey: 'titlePekingDuck', descKey: 'metaDescPekingDuck',
@@ -289,7 +525,6 @@ function getTodayStr() {
                   ingredientsKey: 'recipeIngredientDumplings', instructionsKey: 'recipeInstructionsDumplings',
                   contentKey: 'contentDumplings' }
             };
-            const pageNameBase = pageName.replace(/\.html$/, '');
             const foodPageData = foodPageJsonLdMap[pageNameBase];
             if (foodPageData && t[foodPageData.titleKey] && t[foodPageData.descKey]) {
                 $page('script[type="application/ld+json"]').each((i, el) => {
@@ -335,15 +570,8 @@ function getTodayStr() {
             // Determine breadcrumb items based on page type
             let breadcrumbItems = null;
 
-            if (['beijing','shanghai','xian','guilin','zhangjiajie','jiuzhaigou','yangtze'].includes(pageNameBase)) {
+            if (isCityPage) {
                 // City pages: Home → Popular Cities → [City]
-                const cityNameMap = {
-                    'beijing': 'cityBeijing', 'shanghai': 'cityShanghai', 'xian': 'cityXian',
-                    'guilin': 'cityGuilin', 'zhangjiajie': 'cityZhangjiajie',
-                    'jiuzhaigou': 'cityJiuzhaigou', 'yangtze': 'cityYangtze'
-                };
-                const cityNameKey = cityNameMap[pageNameBase];
-                const cityName = t[cityNameKey] || pageNameBase.charAt(0).toUpperCase() + pageNameBase.slice(1);
                 breadcrumbItems = [
                     { name: t.navHome || 'Home', path: 'index.html' },
                     { name: t.navCities || 'Popular Cities', path: 'index.html' },
@@ -384,7 +612,7 @@ function getTodayStr() {
                     '@context': 'https://schema.org',
                     '@type': 'BreadcrumbList',
                     'itemListElement': breadcrumbItems.map((item, idx) => {
-                        const itemUrl = `${baseUrl}/${lang}/${item.path}`;
+                        const itemUrl = getPageUrl(lang, item.path);
                         return {
                             '@type': 'ListItem',
                             'position': idx + 1,
@@ -404,6 +632,57 @@ function getTodayStr() {
                     } catch (e) { /* not JSON, leave it */ }
                 });
                 $page('head').append(breadcrumbScript);
+            }
+
+            if (isCityPage) {
+                const seoTitle = ($page('title').text() || `${cityName} Travel Guide | China Tour`).trim();
+                const seoDescription = ($page('#meta-desc').attr('content') || cityShortDesc || stripHtml(cityLongDesc)).trim();
+                const imagePath = (pageCityData && pageCityData.localImg) || `/images/hero-${pageNameBase}.webp`;
+                const absoluteImage = imagePath.startsWith('http') ? imagePath : `${baseUrl}${imagePath}`;
+                const articleBody = stripHtml($page('#city-content').html() || cityLongDesc);
+
+                removeJsonLdByType($page, ['TouristDestination', 'Place', 'Article']);
+                appendJsonLd($page, {
+                    '@context': 'https://schema.org',
+                    '@type': 'TouristDestination',
+                    '@id': `${pageUrl}#destination`,
+                    name: cityName,
+                    description: seoDescription,
+                    url: pageUrl,
+                    image: absoluteImage,
+                    containedInPlace: {
+                        '@type': 'Country',
+                        name: 'China'
+                    },
+                    touristType: [
+                        'Leisure travelers',
+                        'Culture travelers',
+                        'Independent travelers'
+                    ]
+                });
+                appendJsonLd($page, {
+                    '@context': 'https://schema.org',
+                    '@type': 'Article',
+                    '@id': `${pageUrl}#article`,
+                    headline: seoTitle,
+                    description: seoDescription,
+                    image: absoluteImage,
+                    mainEntityOfPage: pageUrl,
+                    articleSection: 'China Travel Guide',
+                    about: {
+                        '@id': `${pageUrl}#destination`
+                    },
+                    author: {
+                        '@type': 'Organization',
+                        name: 'China Tour Guide'
+                    },
+                    publisher: {
+                        '@type': 'Organization',
+                        name: 'China Tour Guide'
+                    },
+                    inLanguage: lang,
+                    articleBody
+                });
             }
 
             // --- C4. FAQPage JSON-LD Schema (visa.html only) ---
@@ -530,12 +809,12 @@ function getTodayStr() {
   const hash = parts[1];
 
   if (pages.includes(cleanHref)) {
-   const prefix = `/${lang}`;
+   const prefix = lang === 'en' ? '' : `/${lang}`;
    $page(el).attr('href', `${prefix}/${cleanHref}#${hash}`);
   }
  } else {
   if (pages.includes(cleanHref)) {
-   const prefix = `/${lang}`;
+   const prefix = lang === 'en' ? '' : `/${lang}`;
    $page(el).attr('href', `${prefix}/${cleanHref}`);
   }
  }
@@ -641,13 +920,16 @@ function getTodayStr() {
 
             // Write File
             await fs.writeFile(destPath, finalHtml, 'utf-8');
+            if (lang === 'en' && (isCityPage || pageName === 'visa.html')) {
+                await fs.writeFile(path.join(rootDir, pageName), finalHtml, 'utf-8');
+            }
 
             // Add to Sitemap Entries
             sitemapEntries.push({
                 loc: pageUrl,
                 lastmod: getTodayStr(),
                 changefreq: sitemapFreq[pageName] || sitemapFreq['default'],
-                priority: sitemapPriorities[pageName] || sitemapPriorities['default']
+                priority: sitemapPriorities[pageName] || (isCityPage ? '0.9' : sitemapPriorities['default'])
             });
         }
         // console.log(`Processed ${pageName}`);
