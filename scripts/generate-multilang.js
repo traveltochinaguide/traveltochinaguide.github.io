@@ -53,7 +53,6 @@ const pages = [
  'tea.html',
  'transport.html',
  'xiaolongbao.html',
- 'googlef501e2ee1025d72e.html',
  'nanjiang.html'
 ];
 
@@ -64,6 +63,7 @@ const sitemapPriorities = {
 };
 const sitemapFreq = {
     'index.html': 'daily',
+    'visa.html': 'monthly',
     'default': 'weekly'
 };
 
@@ -84,7 +84,9 @@ const cityPageOverrides = {
         nameKey: 'cityNanjing',
         descKey: 'descNanjing',
         longDescKey: 'longDescNanjing',
-        defaultDescription: 'Historic Nanjing travel guide with Ming heritage, Confucius Temple, city walls, museums, itinerary ideas, transport, and practical tips.'
+        defaultName: 'Nanjing',
+        defaultDescription: 'Historic Nanjing travel guide with Ming heritage, Confucius Temple, city walls, museums, itinerary ideas, transport, and practical tips.',
+        defaultContent: '<p><strong>Nanjing</strong>, the capital of Jiangsu Province, served as the capital of several Chinese dynasties and remains one of the country\'s most rewarding history destinations.</p><h3>Top attractions</h3><ul><li><strong>Sun Yat-sen Mausoleum</strong> — a monumental complex on Purple Mountain.</li><li><strong>Confucius Temple and Qinhuai River</strong> — historic lanes, river cruises, local snacks, and illuminated night views.</li><li><strong>Nanjing City Wall</strong> — one of the world\'s longest surviving Ming-era city walls.</li><li><strong>Nanjing Museum</strong> — major collections covering Jiangsu art, archaeology, and imperial history.</li></ul><h3>Planning your visit</h3><p>Allow two or three days for Purple Mountain, the old city, museums, and the Qinhuai district. High-speed trains connect Nanjing with Shanghai in about 1–2 hours and Beijing in roughly 3.5–4 hours.</p><h3>Best time to visit</h3><p>Spring and autumn bring the most comfortable weather. Visit the Qinhuai River after sunset and reserve a half day for the Sun Yat-sen Mausoleum area.</p>'
     },
     nanjiang: {
         imgQuery: 'nanjiang grand canyon,guizhou,china',
@@ -92,8 +94,102 @@ const cityPageOverrides = {
         nameKey: 'cityNanjiang',
         descKey: 'descNanjiang',
         longDescKey: 'longDescNanjiang',
-        defaultDescription: 'Nanjiang travel guide with canyon scenery, outdoor routes, local culture, itinerary planning, transport options, and practical China travel tips.'
+        defaultName: 'Nanjiang Grand Canyon',
+        defaultDescription: 'Nanjiang Grand Canyon travel guide with karst scenery, waterfalls, hiking routes, transport options, and practical tips for visiting Guizhou.',
+        defaultContent: '<p><strong>Nanjiang Grand Canyon</strong> is a dramatic karst gorge in Kaiyang County, Guizhou, known for forested cliffs, waterfalls, clear streams, boardwalk trails, and seasonal rafting.</p><h3>What to see and do</h3><ul><li><strong>Canyon boardwalks</strong> — follow the river beneath steep limestone walls.</li><li><strong>Waterfalls and pools</strong> — the scenery is especially lush after spring and summer rain.</li><li><strong>Rafting</strong> — seasonal trips offer a more adventurous way to experience the gorge.</li><li><strong>Hiking and photography</strong> — allow several hours for the main scenic route.</li></ul><h3>How to get there</h3><p>The canyon is best reached from Guiyang by car, organized day tour, or a combination of regional bus and local taxi. Check return transport before entering the scenic area.</p><h3>When to visit</h3><p>Late spring through early autumn offers the greenest scenery. Wear shoes with good grip because paths can be wet, and verify rafting availability during periods of heavy rain.</p>'
     }
+};
+
+const specialGuidePages = {
+    'guoqiao-mixian': {
+        title: 'Guoqiao Mixian (Crossing-the-Bridge Noodles)',
+        subtitle: 'Yunnan\'s Famous Rice Noodle Tradition',
+        description: 'Discover Guoqiao Mixian, Yunnan\'s crossing-the-bridge rice noodles, including its origin story, ingredients, serving ritual, and where to try it.',
+        image: '/images/hero-guoqiao-mixian.webp',
+        content: '<p><strong>Guoqiao Mixian</strong> (过桥米线), or crossing-the-bridge rice noodles, is one of Yunnan\'s best-known dishes. A bowl of very hot chicken broth arrives separately from rice noodles, sliced meat, vegetables, herbs, and seasonings.</p><h2>How it is served</h2><p>Add the raw meat and egg first so the heat cooks them, followed by vegetables and noodles. A thin layer of oil keeps the broth hot throughout the meal.</p><h2>Origin and flavor</h2><p>The popular origin story tells of a scholar\'s wife carrying lunch across a bridge and discovering that the oil sealed in the soup\'s heat. Modern versions range from light chicken broth to elaborate bowls with ham, mushrooms, quail egg, and local herbs.</p><h2>Where to try it</h2><p>Kunming and other Yunnan cities have specialist mixian restaurants. Choose a busy shop, follow the ingredient order provided by the server, and take care because the broth remains hotter than it appears.</p>'
+    },
+    'mapo-tofu': {
+        title: 'Mapo Tofu',
+        subtitle: 'Sichuan Tofu with Chili and Peppercorn',
+        description: 'Explore authentic Mapo Tofu, the classic Sichuan dish of tofu, minced meat, fermented bean paste, chili oil, and numbing Sichuan peppercorn.',
+        image: '/images/hero-maptofu.webp',
+        content: '<p><strong>Mapo Tofu</strong> (麻婆豆腐) is a Chengdu classic built around soft tofu, minced beef or pork, fermented broad-bean paste, chili oil, and Sichuan peppercorn.</p><h2>What authentic Mapo Tofu tastes like</h2><p>The defining balance is <em>málà</em>: fragrant heat from chili and a citrus-like numbing sensation from toasted Sichuan peppercorn. The tofu stays tender while the sauce is glossy, savory, and intensely aromatic.</p><h2>How it is prepared</h2><p>Minced meat is browned with doubanjiang before stock and tofu are added. A light starch slurry thickens the sauce, and ground peppercorn is sprinkled on at the end. It is usually eaten with plain steamed rice.</p><h2>Where to try it</h2><p>Chengdu is the natural place to taste traditional versions. Ask about spice level if needed, but keep some chili and peppercorn to experience the dish\'s characteristic flavor.</p>'
+    },
+    'xiaolongbao': {
+        title: 'Xiaolongbao (Shanghai Soup Dumplings)',
+        subtitle: 'Delicate Dumplings Filled with Hot Broth',
+        description: 'Xiaolongbao guide: learn how Shanghai soup dumplings are made, how to eat them safely, common fillings, and where to try authentic versions.',
+        image: '/images/hero-xiaolongbao.webp',
+        content: '<p><strong>Xiaolongbao</strong> (小笼包) are delicate steamed dumplings filled with pork and hot broth, most closely associated with Shanghai and nearby Jiangnan cities.</p><h2>How soup gets inside the dumpling</h2><p>A chilled meat stock rich in gelatin is mixed with the filling. It melts into broth while the dumplings steam inside small bamboo baskets.</p><h2>How to eat xiaolongbao</h2><p>Lift one gently onto a spoon, bite a small opening in the wrapper, sip the broth, then add ginger and dark vinegar. Let it cool briefly—the soup can be extremely hot.</p><h2>Popular variations</h2><p>Traditional pork remains the standard, while crab roe, shrimp, and mixed seafood versions are also common. Shanghai, Nanxiang, Suzhou, and Wuxi each have distinctive local styles.</p>'
+    },
+    'transport': {
+        title: 'China Transportation Guide: Trains, Flights and Metro',
+        subtitle: 'Plan Efficient Journeys Between and Within Chinese Cities',
+        description: 'Plan transportation in China with practical guidance on high-speed trains, domestic flights, metro systems, taxis, ride-hailing, tickets, and travel apps.',
+        image: '/images/hero-shanghai.webp',
+        content: '<h2>High-speed rail</h2><p>China\'s high-speed rail network is usually the best way to travel between major cities. Book with the passport name used for travel, arrive early for security checks, and keep your passport available for station gates.</p><h2>Domestic flights</h2><p>Flights save time on very long routes, especially to western China. Compare total door-to-door time because airports can be far from city centers and delays are more common than on high-speed rail.</p><h2>Metro, buses, taxis, and Didi</h2><p>Large cities have extensive metro systems with bilingual signs. Taxis and Didi are useful late at night or with luggage; save the destination in Chinese and confirm the correct pickup point.</p><h2>Tickets and useful preparation</h2><ul><li>Train tickets normally open for sale shortly before departure and can sell out around national holidays.</li><li>Allow extra time at large stations, which operate more like airports than small railway terminals.</li><li>Set up mobile payment before arrival and keep a backup bank card or cash.</li><li>Download offline maps and translation tools before traveling.</li></ul>'
+    }
+};
+
+const relatedPageMap = {
+    index: ['beijing', 'shanghai', 'guilin', 'food', 'visa', 'transport'],
+    beijing: ['greatwall', 'food', 'visa', 'transport', 'architecture'],
+    shanghai: ['food', 'xiaolongbao', 'suzhou', 'nanjing', 'transport', 'visa'],
+    xian: ['greatwall', 'chengdu', 'food', 'transport', 'visa'],
+    chengdu: ['food', 'mapo-tofu', 'xian', 'jiuzhaigou', 'transport'],
+    guilin: ['yangtze', 'zhangjiajie', 'jiuzhaigou', 'nanjiang', 'food', 'transport'],
+    zhangjiajie: ['jiuzhaigou', 'yangtze', 'guilin', 'chongqing', 'transport'],
+    jiuzhaigou: ['zhangjiajie', 'chengdu', 'yangtze', 'guilin', 'transport'],
+    yangtze: ['chongqing', 'zhangjiajie', 'jiuzhaigou', 'guilin', 'transport'],
+    food: ['peking-duck', 'dim-sum', 'hotpot', 'dumplings', 'mapo-tofu', 'xiaolongbao'],
+    'peking-duck': ['food', 'beijing', 'dim-sum', 'xiaolongbao'],
+    'dim-sum': ['food', 'guangzhou', 'xiaolongbao', 'peking-duck'],
+    hotpot: ['food', 'mapo-tofu', 'chengdu', 'chongqing'],
+    dumplings: ['food', 'xiaolongbao', 'peking-duck', 'shanghai'],
+    'xiaolongbao': ['food', 'shanghai', 'dumplings', 'dim-sum'],
+    'mapo-tofu': ['food', 'chengdu', 'hotpot', 'guoqiao-mixian'],
+    'guoqiao-mixian': ['food', 'kunming', 'mapo-tofu', 'transport'],
+    visa: ['transport', 'index', 'beijing', 'shanghai'],
+    transport: ['visa', 'index', 'beijing', 'shanghai', 'xian'],
+    greatwall: ['beijing', 'xian', 'architecture', 'visa', 'transport'],
+    nanjing: ['shanghai', 'suzhou', 'food', 'transport', 'visa'],
+    nanjiang: ['guilin', 'zhangjiajie', 'yangtze', 'transport'],
+    hangzhou: ['shanghai', 'suzhou', 'tea', 'silk', 'transport'],
+    suzhou: ['shanghai', 'hangzhou', 'gardens', 'silk', 'food'],
+    xiamen: ['guangzhou', 'food', 'transport', 'visa'],
+    chongqing: ['yangtze', 'chengdu', 'hotpot', 'transport'],
+    guangzhou: ['food', 'dim-sum', 'shenzhen', 'xiamen', 'transport'],
+    shenzhen: ['guangzhou', 'xiamen', 'transport', 'visa'],
+    kunming: ['dali', 'lijiang', 'guoqiao-mixian', 'transport'],
+    dali: ['kunming', 'lijiang', 'yangtze', 'transport'],
+    lijiang: ['dali', 'kunming', 'jiuzhaigou', 'transport'],
+    iching: ['calligraphy', 'painting', 'tea', 'architecture'],
+    calligraphy: ['painting', 'paper', 'pottery', 'iching'],
+    painting: ['calligraphy', 'paper', 'pottery', 'gardens'],
+    paper: ['calligraphy', 'painting', 'festivals', 'pottery'],
+    pottery: ['tea', 'gardens', 'calligraphy', 'silk'],
+    tea: ['hangzhou', 'food', 'silk', 'gardens'],
+    silk: ['hangzhou', 'suzhou', 'clothing', 'tea'],
+    clothing: ['silk', 'festivals', 'pottery', 'calligraphy'],
+    festivals: ['culture', 'food', 'paper', 'opera'],
+    opera: ['music', 'festivals', 'martialarts', 'culture'],
+    music: ['opera', 'festivals', 'calligraphy', 'culture'],
+    gardens: ['suzhou', 'hangzhou', 'architecture', 'tea'],
+    architecture: ['beijing', 'greatwall', 'gardens', 'pottery'],
+    martialarts: ['chengdu', 'opera', 'medicine', 'culture'],
+    medicine: ['tea', 'martialarts', 'food', 'culture'],
+    language: ['transport', 'visa', 'culture', 'index']
+};
+
+const relatedLabels = {
+    en: {heading: 'Continue planning your China trip', readMore: 'Read more'},
+    'zh-CN': {heading: '继续规划您的中国之旅', readMore: '阅读更多'},
+    ja: {heading: '中国旅行をさらに計画する', readMore: '詳しく見る'},
+    ko: {heading: '중국 여행 더 알아보기', readMore: '자세히 보기'},
+    ru: {heading: 'Продолжите планировать поездку по Китаю', readMore: 'Подробнее'},
+    fr: {heading: 'Poursuivez la préparation de votre voyage en Chine', readMore: 'En savoir plus'},
+    de: {heading: 'Planen Sie Ihre China-Reise weiter', readMore: 'Mehr erfahren'},
+    es: {heading: 'Sigue planificando tu viaje a China', readMore: 'Leer más'}
 };
 
 const allCityDetails = { ...cityDetails, ...cityPageOverrides };
@@ -173,6 +269,34 @@ function appendJsonLd($page, data) {
     $page('head').append(`\n  <script type="application/ld+json">\n  ${JSON.stringify(data, null, 4)}\n  </script>\n`);
 }
 
+function getRelatedTargets(pageNameBase, isCityPage) {
+    if (relatedPageMap[pageNameBase]) return relatedPageMap[pageNameBase];
+    const foodPages = new Set(['food', 'peking-duck', 'dim-sum', 'hotpot', 'dumplings', 'xiaolongbao', 'mapo-tofu', 'guoqiao-mixian']);
+    const culturePages = new Set(['iching', 'calligraphy', 'gardens', 'tea', 'opera', 'martialarts', 'medicine', 'festivals', 'painting', 'pottery', 'clothing', 'architecture', 'music', 'paper', 'silk', 'language']);
+    if (foodPages.has(pageNameBase)) return ['food', 'peking-duck', 'dim-sum', 'hotpot'];
+    if (culturePages.has(pageNameBase)) return ['iching', 'calligraphy', 'tea', 'gardens'];
+    if (isCityPage) return ['beijing', 'shanghai', 'food', 'transport', 'visa'];
+    return ['index', 'visa', 'transport', 'food'];
+}
+
+function getRelatedPageName(slug, t) {
+    const keyMap = {
+        index: 'navHome', food: 'navFood', beijing: 'cityBeijing', shanghai: 'cityShanghai', xian: 'cityXian',
+        chengdu: 'cityChengdu', guilin: 'cityGuilin', hangzhou: 'cityHangzhou', suzhou: 'citySuzhou', xiamen: 'cityXiamen',
+        chongqing: 'cityChongqing', guangzhou: 'cityGuangzhou', shenzhen: 'cityShenzhen', kunming: 'cityKunming',
+        dali: 'cityDali', lijiang: 'cityLijiang', zhangjiajie: 'cityZhangjiajie', jiuzhaigou: 'cityJiuzhaigou',
+        yangtze: 'cityYangtze', huangshan: 'cityHuangshan', iching: 'cultureIching', calligraphy: 'cultureCalligraphy',
+        gardens: 'cultureGardens', tea: 'cultureTea', opera: 'cultureOpera', martialarts: 'cultureMartial', medicine: 'cultureMedicine',
+        festivals: 'cultureFestivals', painting: 'culturePainting', pottery: 'culturePottery', clothing: 'cultureClothing',
+        architecture: 'cultureArchitecture', music: 'cultureMusic', paper: 'culturePaper', silk: 'cultureSilk', language: 'cultureLanguage',
+        'peking-duck': 'titlePekingDuck', 'dim-sum': 'titleDimSum', hotpot: 'titleHotpot', dumplings: 'titleDumplings',
+        xiaolongbao: 'titleXiaolongbao', visa: 'visaHeroTitle', transport: 'transportPageTitle'
+    };
+    if (specialGuidePages[slug]) return specialGuidePages[slug].title;
+    const key = keyMap[slug];
+    return (key && t[key]) || toTitleCase(slug);
+}
+
 (async () => {
     console.log('Starting multi-language static generation with SEO optimizations...');
 
@@ -195,6 +319,17 @@ function appendJsonLd($page, data) {
 
         // Extract inline translations if present (for legacy pages)
         const $temp = cheerio.load(html);
+        // Remove malformed legacy inline data that was emitted as text outside a script tag.
+        // Keeping it would create thousands of words of hidden template content and bogus links.
+        $temp('script[src="/js/lang-switcher.js"] + script[src="/js/persist-lang.js"]').each((i, el) => {
+            let node = el.next;
+            while (node && !(node.type === 'tag' && node.name === 'script')) {
+                const next = node.next;
+                $temp(node).remove();
+                node = next;
+            }
+        });
+        const cleanedHtml = $temp.html();
         if (pageName !== 'index.html') {
             const scriptContent = $temp('script').filter((i, el) => {
                 const content = $temp(el).html();
@@ -235,7 +370,7 @@ function appendJsonLd($page, data) {
             await fs.ensureDir(langDir);
 
             const destPath = path.join(langDir, pageName);
-            const $page = cheerio.load(html);
+            const $page = cheerio.load(cleanedHtml);
 
             // Calculate correct URL for this page/lang combination
             const pageUrl = getPageUrl(lang, pageName);
@@ -292,10 +427,19 @@ function appendJsonLd($page, data) {
             const cityNameKey = pageCityData && pageCityData.nameKey;
             const cityDescKey = pageCityData && pageCityData.descKey;
             const cityLongDescKey = pageCityData && pageCityData.longDescKey;
-            const cityName = cityNameKey && t[cityNameKey] ? t[cityNameKey] : toTitleCase(pageNameBase);
-            const cityShortDesc = cityDescKey && t[cityDescKey] ? t[cityDescKey] : '';
-            const cityLongDesc = cityLongDescKey && t[cityLongDescKey] ? t[cityLongDescKey] : '';
             const cityPascal = toPascalCase(pageNameBase);
+            const specialPage = specialGuidePages[pageNameBase];
+            if (specialPage) {
+                Object.assign(t, {
+                    [`seoTitle${cityPascal}`]: specialPage.title,
+                    [`seoSubtitle${cityPascal}`]: specialPage.subtitle,
+                    [`seoDescription${cityPascal}`]: specialPage.description,
+                    [`seoContent${cityPascal}`]: specialPage.content
+                });
+            }
+            const cityName = cityNameKey && t[cityNameKey] ? t[cityNameKey] : ((pageCityData && pageCityData.defaultName) || toTitleCase(pageNameBase));
+            const cityShortDesc = cityDescKey && t[cityDescKey] ? t[cityDescKey] : '';
+            const cityLongDesc = cityLongDescKey && t[cityLongDescKey] ? t[cityLongDescKey] : ((pageCityData && pageCityData.defaultContent) || '');
 
             // --- C. Content Localization (Server-Side Rendering) ---
             if (t) {
@@ -337,21 +481,62 @@ function appendJsonLd($page, data) {
                 // Translate #city-name using cityDetails mapping (city page)
                 if (cityNameKey && t[cityNameKey]) {
                     $page('#city-name').text(t[cityNameKey]);
+                } else if (pageCityData && pageCityData.defaultName) {
+                    $page('#city-name').text(pageCityData.defaultName);
                 }
 // Translate #city-sub from descKey (city description), NOT metaDesc (SEO description)
                 if (pageCityData && pageCityData.descKey && t[pageCityData.descKey]) {
                     $page('#city-sub').text(t[pageCityData.descKey]);
+                } else if (pageCityData && pageCityData.defaultDescription) {
+                    $page('#city-sub').text(pageCityData.defaultDescription);
                 }
                 // Translate #city-content body text
                 // Priority: contentHtml (food pages) > longDescKey (city pages)
                 if (pageCityData && pageCityData.longDescKey && t[pageCityData.longDescKey]) {
                     $page('#city-content').html(t[pageCityData.longDescKey]);
+                } else if (pageCityData && pageCityData.defaultContent) {
+                    $page('#city-content').html(pageCityData.defaultContent);
                 } else if (t.contentHtml) {
                     $page('#city-content').html(t.contentHtml);
                 }
                 if (t.backText && $page('.back-link').length) {
                     $page('.back-link').text(t.backText);
                 }
+            }
+
+            // --- C0b. Standalone guide-page SEO and content fixes ---
+            if (specialPage) {
+                const specialTitle = specialPage.title + ' | China Tour';
+                const specialDescription = truncateDescription(specialPage.description, 158);
+                const specialImage = `${baseUrl}${specialPage.image}`;
+                $page('title').text(specialTitle);
+                $page('meta[name="description"], #meta-desc').remove();
+                $page('title').after(`\n  <meta name="description" id="meta-desc" content="${escapeAttr(specialDescription)}">`);
+                $page('meta[name="keywords"]').remove();
+                $page('#meta-desc').after(`\n  <meta name="keywords" content="${escapeAttr(specialPage.title)}, China travel, China travel guide, practical travel tips">`);
+                $page('meta[property="og:type"]').attr('content', 'article');
+                $page('meta[property="og:title"]').attr('content', specialTitle);
+                $page('meta[property="og:description"]').attr('content', specialDescription);
+                $page('meta[property="og:image"]').attr('content', specialImage);
+                $page('meta[property="twitter:title"], meta[name="twitter:title"]').attr('content', specialTitle);
+                $page('meta[property="twitter:description"], meta[name="twitter:description"]').attr('content', specialDescription);
+                $page('meta[property="twitter:image"], meta[name="twitter:image"]').attr('content', specialImage);
+                const $hero = $page('img').first();
+                if ($hero.length) $hero.attr({src: specialPage.image, alt: specialPage.title});
+                const $h1 = $page('h1').first();
+                if ($h1.length) $h1.attr('data-lang-key', `seoTitle${cityPascal}`).text(specialPage.title);
+                const $subtitle = $page('h1').first().next('p');
+                if ($subtitle.length) $subtitle.attr('data-lang-key', `seoSubtitle${cityPascal}`).text(specialPage.subtitle);
+                const $content = $page('#city-content, [data-lang-key^="content"]').first();
+                if ($content.length) $content.attr('data-lang-key', `seoContent${cityPascal}`).html(specialPage.content);
+                removeJsonLdByType($page, ['Article', 'Recipe', 'BreadcrumbList']);
+                appendJsonLd($page, {
+                    '@context': 'https://schema.org', '@type': 'Article', '@id': `${pageUrl}#article`,
+                    headline: specialTitle, description: specialDescription, image: specialImage,
+                    mainEntityOfPage: pageUrl, articleSection: 'China Travel Guide',
+                    author: {'@type':'Organization', name:'China Tour Guide'}, publisher: {'@type':'Organization', name:'China Tour Guide'},
+                    inLanguage: lang, dateModified: getTodayStr(), articleBody: stripHtml(specialPage.content)
+                });
             }
 
             // --- C0. City Inner-Page SEO ---
@@ -564,6 +749,23 @@ function appendJsonLd($page, data) {
                 });
             }
 
+            // --- C2b. Contextual internal links ---
+            $page('[data-seo-related]').remove();
+            const relatedTargets = getRelatedTargets(pageNameBase, isCityPage)
+                .filter(slug => slug !== pageNameBase && pages.includes(`${slug}.html`))
+                .slice(0, 6);
+            if (relatedTargets.length) {
+                const labels = relatedLabels[lang] || relatedLabels.en;
+                const cards = relatedTargets.map(slug => {
+                    const label = getRelatedPageName(slug, t);
+                    const prefix = lang === 'en' ? '' : `/${lang}`;
+                    return `<a href="${prefix}/${slug}.html" class="block rounded-xl border border-gray-200 bg-white p-5 shadow-sm transition hover:border-blue-300 hover:shadow-md"><span class="block text-lg font-bold text-gray-900">${escapeAttr(label)}</span><span class="mt-2 block text-sm font-medium text-blue-700">${escapeAttr(labels.readMore)} →</span></a>`;
+                }).join('');
+                const relatedSection = `<section data-seo-related class="bg-slate-50 py-12" aria-labelledby="related-guides-heading"><div class="container mx-auto max-w-6xl px-6"><h2 id="related-guides-heading" class="text-2xl font-extrabold text-gray-900">${escapeAttr(labels.heading)}</h2><div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">${cards}</div></div></section>`;
+                if ($page('main').length) $page('main').append(relatedSection);
+                else $page('footer').before(relatedSection);
+            }
+
 // --- C3. BreadcrumbList JSON-LD Schema ---
             // pageNameBase already declared above (line ~228) for food pages
 
@@ -586,14 +788,14 @@ function appendJsonLd($page, data) {
                     { name: t.navCulture || 'Culture', path: 'iching.html' },
                     { name: ichingName, path: pageName }
                 ];
-            } else if (['peking-duck','dim-sum','dumplings','hotpot'].includes(pageNameBase)) {
+            } else if (['peking-duck','dim-sum','dumplings','hotpot','xiaolongbao','mapo-tofu','guoqiao-mixian'].includes(pageNameBase)) {
                 // Food detail pages: Home → Cuisine → [Dish]
                 const foodTitleMap = {
                     'peking-duck': 'titlePekingDuck', 'dim-sum': 'titleDimSum',
-                    'dumplings': 'titleDumplings', 'hotpot': 'titleHotpot'
+                    'dumplings': 'titleDumplings', 'hotpot': 'titleHotpot', 'xiaolongbao': 'titleXiaolongbao'
                 };
                 const foodNameKey = foodTitleMap[pageNameBase];
-                const foodName = t[foodNameKey] || pageNameBase;
+                const foodName = (foodNameKey && t[foodNameKey]) || (specialGuidePages[pageNameBase] && specialGuidePages[pageNameBase].title) || pageNameBase;
                 breadcrumbItems = [
                     { name: t.navHome || 'Home', path: 'index.html' },
                     { name: t.navFood || 'Cuisine', path: 'food.html' },
@@ -604,6 +806,11 @@ function appendJsonLd($page, data) {
                 breadcrumbItems = [
                     { name: t.navHome || 'Home', path: 'index.html' },
                     { name: t.navFood || 'Cuisine', path: 'food.html' }
+                ];
+            } else if (pageName === 'visa.html' || pageName === 'transport.html') {
+                breadcrumbItems = [
+                    { name: t.navHome || 'Home', path: 'index.html' },
+                    { name: pageName === 'visa.html' ? (t.visaHeroTitle || 'China Visa & Entry Requirements') : (specialGuidePages.transport.title), path: pageName }
                 ];
             }
 
@@ -883,6 +1090,7 @@ function appendJsonLd($page, data) {
             );
 
             // --- E5. Web App Manifest (PWA installability on Android/Chrome) ---
+            $page('link[rel="manifest"]').remove();
             $page('meta[name="viewport"]').after(
                 `\n    <link rel="manifest" href="/manifest.json">`
             );
@@ -917,10 +1125,12 @@ function appendJsonLd($page, data) {
             finalHtml = finalHtml.replace(/\n    ((\n    ){2,})/g, '\n    \n');
             // Collapse 3+ plain consecutive newlines anywhere to 2 (extra body/section spacing)
             finalHtml = finalHtml.replace(/\n{3,}/g, '\n\n');
+            // Keep generated files clean and stable for diffs.
+            finalHtml = finalHtml.replace(/[ \t]+$/gm, '');
 
             // Write File
             await fs.writeFile(destPath, finalHtml, 'utf-8');
-            if (lang === 'en' && (isCityPage || pageName === 'visa.html')) {
+            if (lang === 'en') {
                 await fs.writeFile(path.join(rootDir, pageName), finalHtml, 'utf-8');
             }
 
@@ -938,13 +1148,24 @@ function appendJsonLd($page, data) {
     // Generate Sitemap.xml
     console.log('Generating sitemap.xml...');
     const sitemapContent = `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${sitemapEntries.map(entry => `  <url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+${sitemapEntries.map(entry => {
+    const parsed = new URL(entry.loc);
+    const pathParts = parsed.pathname.split('/').filter(Boolean);
+    const pageFile = pathParts[pathParts.length - 1] || 'index.html';
+    const alternates = [
+        {lang: 'x-default', loc: `${baseUrl}/${pageFile}`},
+        {lang: 'en', loc: `${baseUrl}/${pageFile}`},
+        ...langs.filter(l => l !== 'en').map(l => ({lang: l, loc: `${baseUrl}/${l}/${pageFile}`}))
+    ];
+    return `  <url>
     <loc>${entry.loc}</loc>
     <lastmod>${entry.lastmod}</lastmod>
     <changefreq>${entry.changefreq}</changefreq>
     <priority>${entry.priority}</priority>
-  </url>`).join('\n')}
+${alternates.map(alt => `    <xhtml:link rel="alternate" hreflang="${alt.lang}" href="${alt.loc}"/>`).join('\n')}
+  </url>`;
+}).join('\n')}
 </urlset>`;
 
     await fs.writeFile(path.join(rootDir, 'sitemap.xml'), sitemapContent, 'utf-8');
